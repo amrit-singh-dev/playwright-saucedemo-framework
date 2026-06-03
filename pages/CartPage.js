@@ -1,0 +1,21 @@
+export class CartPage {
+
+    constructor(page) {
+
+        this.page = page;
+
+        this.backpackItem =
+            page.getByText('Sauce Labs Backpack');
+
+        this.checkoutButton =
+            page.locator('[data-test="checkout"]');
+
+    }
+
+    async clickCheckout() {
+
+        await this.checkoutButton.click();
+
+    }
+
+}
