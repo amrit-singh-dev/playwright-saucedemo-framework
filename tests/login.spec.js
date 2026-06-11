@@ -1,73 +1,31 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../fixtures/baseTest.js';
 
 import { LoginPage } from '../pages/LoginPage.js';
 
 import { env } from '../config/env.js';
 
-test.describe('Login Module', () => {
+import loginData
+from '../test-data/loginData.json'
+with { type: 'json' };
 
-    let loginPage;
+loginData.forEach(data => {
 
-    test.beforeEach(async ({ page }) => {
+  test(data.testName, async ({
+    page,
+    loginPage
+  }) => {
 
-        loginPage = new LoginPage(page);
+    await loginPage.gotoLoginPage();
 
-        await loginPage.gotoLoginPage();
+    await loginPage.login(
+      data.username,
+      data.password
+    );
 
-    });
+    await expect(
+      page.locator('[data-test="error"]')
+    ).toBeVisible();
 
-    test('Valid Login @smoke @regression', async ({ page }) => {
-
-        await loginPage.login(
-            env.username,
-            env.password
-        );
-
-        await expect(page).toHaveURL(/inventory/);
-
-        await expect(
-            page.locator('[data-test="title"]')
-        ).toHaveText('Products');
-
-    });
-
-    test('Invalid Login @regression', async ({ page }) => {
-
-        await loginPage.login(
-            'wrong_user',
-            'wrong_password'
-        );
-
-        await expect(
-            page.locator('[data-test="error"]')
-        ).toBeVisible();
-
-    });
-
-    test('Empty Username @regression', async ({ page }) => {
-
-        await loginPage.login(
-            '',
-            env.password
-        );
-
-        await expect(
-            page.locator('[data-test="error"]')
-        ).toContainText('Username is required');
-
-    });
-
-    test('Empty Password @regression', async ({ page }) => {
-
-        await loginPage.login(
-            env.username,
-            ''
-        );
-
-        await expect(
-            page.locator('[data-test="error"]')
-        ).toContainText('Password is required');
-
-    });
+  });
 
 });

@@ -22,6 +22,8 @@ export default defineConfig({
 
         baseURL: env.baseUrl,
 
+        storageState: 'playwright/.auth/user.json',
+
         headless: true,
 
         screenshot: 'only-on-failure',

@@ -1,6 +1,17 @@
-{
-  "invalidUser": {
+[
+  {
+    "testName": "Invalid Username and Password",
+    "username": "wrong_user",
+    "password": "wrong_password"
+  },
+  {
+    "testName": "Empty Username",
+    "username": "",
+    "password": "secret_sauce"
+  },
+  {
+    "testName": "Empty Password",
     "username": "standard_user",
-    "password": "wrongpassword"
+    "password": ""
   }
-}
+]
