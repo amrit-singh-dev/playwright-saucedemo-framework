@@ -22,8 +22,6 @@ export default defineConfig({
 
         baseURL: env.baseUrl,
 
-        storageState: 'playwright/.auth/user.json',
-
         headless: true,
 
         screenshot: 'only-on-failure',
@@ -35,14 +33,19 @@ export default defineConfig({
     },
 
     projects: [
+        {
+            name: 'setup',
+            testMatch: /auth\.setup\.spec\.js/
+        },
 
         {
             name: 'chromium',
             use: {
-                ...devices['Desktop Chrome']
-            }
-        },
-
+                ...devices['Desktop Chrome'],
+                storageState: 'playwright/.auth/user.json'
+            },
+            dependencies: ['setup']
+        }
     ]
 
 });
